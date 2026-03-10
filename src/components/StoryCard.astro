@@ -1,0 +1,32 @@
+---
+interface Props {
+  year: string;
+  title: string;
+  body: string;
+  isFirst?: boolean;
+}
+
+const { year, title, body, isFirst = false } = Astro.props;
+---
+
+<article class="relative paper-bg bg-sepia-100/60 rounded-lg p-6 md:p-8 my-8">
+  <!-- Year badge -->
+  <div class="mb-4">
+    <span class="badge-year">{year}</span>
+  </div>
+
+  <!-- Title -->
+  {title && (
+    <h2 class="font-serif text-sepia-700 text-xl md:text-2xl font-semibold mb-4">
+      {title}
+    </h2>
+  )}
+
+  <!-- Body -->
+  <div class={`prose prose-sepia max-w-none text-sepia-800 leading-relaxed ${isFirst ? 'drop-cap' : ''}`} set:html={body} />
+
+  <!-- Ornament bottom -->
+  <div class="ornament mt-6" aria-hidden="true">
+    <span class="ornament-symbol">✦</span>
+  </div>
+</article>

@@ -1,0 +1,58 @@
+---
+const navLinks = [
+  { href: '/galeria', label: 'Galéria' },
+  { href: '/', label: 'O projekte' },
+  { href: '/z-archivov', label: 'Z archívov' },
+  { href: '/knazi', label: 'Kňazi' },
+  { href: '/kontakt', label: 'Kontakt' },
+];
+---
+
+<footer class="bg-sepia-900 text-sepia-300 py-12 mt-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+      <!-- Logo & title -->
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a href="/" class="flex items-center gap-3 group">
+          <img
+            src="/images/erb.png"
+            alt="Erb obce Poľov"
+            height="48"
+            width="48"
+            class="h-12 w-auto opacity-70 group-hover:opacity-90 transition-opacity"
+          />
+          <span class="font-serif text-sepia-100 text-lg font-semibold leading-tight">
+            Poľov<br />v dávnych časoch
+          </span>
+        </a>
+        <p class="text-xs text-sepia-500 text-center md:text-left">
+          Historický fotoalbum obce • Genealogický projekt
+        </p>
+      </div>
+
+      <!-- Nav links -->
+      <nav aria-label="Navigácia v päte stránky">
+        <ul class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2">
+          {navLinks.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="text-sm text-sepia-400 hover:text-gold transition-colors duration-200"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Divider -->
+    <div class="mt-8 pt-8 border-t border-sepia-800 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-sepia-500">
+      <p>
+        © Created by <a href="https://www.karafa.sk/" class="text-sepia-400 hover:text-gold transition-colors" target="_blank" rel="noopener">Karafa</a> | All rights reserved
+      </p>
+      <p>Redizajn: 2026</p>
+    </div>
+  </div>
+</footer>

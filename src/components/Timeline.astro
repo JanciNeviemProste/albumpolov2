@@ -1,0 +1,97 @@
+---
+import type { Priest } from '../types';
+
+interface Props {
+  priests: Priest[];
+}
+
+const { priests } = Astro.props;
+
+function dotClass(role: Priest['role']) {
+  if (role === 'farár') return 'timeline-dot-farar';
+  if (role === 'kaplán') return 'timeline-dot-kaplan';
+  return 'timeline-dot-administrator';
+}
+
+function roleLabel(role: Priest['role']) {
+  const map: Record<Priest['role'], string> = {
+    'farár': 'Farár',
+    'kaplán': 'Kaplán',
+    'administrátor': 'Administrátor',
+  };
+  return map[role];
+}
+---
+
+<div class="relative">
+  <!-- Vertical line -->
+  <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-sepia-200 md:-translate-x-px" aria-hidden="true"></div>
+
+  <ol class="space-y-8" role="list" aria-label="Zoznam kňazov">
+    {priests.map((priest, i) => {
+      const isRight = i % 2 === 0;
+      const years = priest.yearFrom
+        ? `${priest.yearFrom}${priest.yearTo ? ` – ${priest.yearTo}` : ' –'}`
+        : '';
+
+      return (
+        <li class="relative pl-12 md:pl-0">
+          <!-- Dot -->
+          <div
+            class={`absolute left-4 md:left-1/2 top-3 w-3 h-3 rounded-full md:-translate-x-1.5 ring-2 ring-sepia-50 ${dotClass(priest.role)}`}
+            aria-hidden="true"
+          ></div>
+
+          <!-- Card -->
+          <div class={`md:w-5/12 ${isRight ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'}`}>
+            {priest.slug ? (
+              <a
+                href={`/knazi/${priest.slug}`}
+                class="block bg-sepia-100 hover:bg-sepia-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-all duration-200 group"
+              >
+                <p class="text-xs text-sepia-500 font-medium mb-1">{years}</p>
+                <h3 class="font-serif text-sepia-700 font-semibold text-base group-hover:text-sepia-900">
+                  {priest.name}
+                </h3>
+                <p class="text-xs text-sepia-500 mt-1 flex items-center gap-1">
+                  <span class={`inline-block w-2 h-2 rounded-full ${dotClass(priest.role)}`} aria-hidden="true"></span>
+                  {roleLabel(priest.role)}
+                  {priest.note ? <span>({priest.note})</span> : null}
+                </p>
+                <p class="text-xs text-gold mt-2 font-medium">Zobraziť detail →</p>
+              </a>
+            ) : (
+              <div class="bg-sepia-100/70 rounded-lg p-4 shadow-sm">
+                <p class="text-xs text-sepia-500 font-medium mb-1">{years}</p>
+                <h3 class="font-serif text-sepia-700 font-semibold text-base">
+                  {priest.name}
+                </h3>
+                <p class="text-xs text-sepia-500 mt-1 flex items-center gap-1">
+                  <span class={`inline-block w-2 h-2 rounded-full ${dotClass(priest.role)}`} aria-hidden="true"></span>
+                  {roleLabel(priest.role)}
+                  {priest.note ? <span>({priest.note})</span> : null}
+                </p>
+              </div>
+            )}
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<!-- Legend -->
+<div class="mt-10 flex flex-wrap gap-4 justify-center text-xs text-sepia-600" aria-label="Legenda">
+  <span class="flex items-center gap-1.5">
+    <span class="inline-block w-3 h-3 rounded-full timeline-dot-farar" aria-hidden="true"></span>
+    Farár
+  </span>
+  <span class="flex items-center gap-1.5">
+    <span class="inline-block w-3 h-3 rounded-full timeline-dot-kaplan" aria-hidden="true"></span>
+    Kaplán
+  </span>
+  <span class="flex items-center gap-1.5">
+    <span class="inline-block w-3 h-3 rounded-full timeline-dot-administrator" aria-hidden="true"></span>
+    Administrátor
+  </span>
+</div>

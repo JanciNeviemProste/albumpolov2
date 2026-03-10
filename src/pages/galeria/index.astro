@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GalleryCard from '../../components/GalleryCard.astro';
+import ScrollReveal from '../../components/ScrollReveal.astro';
+import type { GalleryAlbum } from '../../types';
+
+// Import all gallery JSON files
+const galleryIds = [9, 10, 11, 13, 14, 15, 18, 19, 20, 21, 22, 24, 25, 26, 27, 29, 31, 32, 34, 35, 36, 37, 38];
+
+const albums: GalleryAlbum[] = await Promise.all(
+  galleryIds.map(async (id) => {
+    const mod = await import(`../../content/galleries/${id}.json`);
+    return mod.default as GalleryAlbum;
+  })
+);
+
+const categories = ['Všetky', 'Rodiny', 'Udalosti', 'Dokumenty', 'Výlety'] as const;
+---
+
+<Layout
+  title="Galéria"
+  description="Historické fotografie rodín z obce Poľov. 23 albumov so starými fotografiami – rodiny, udalosti, dokumenty a výlety."
+  breadcrumb={[{ label: 'Galéria', href: '/galeria' }]}
+>
+  <div class="max-w-6xl mx-auto px-4 pt-8 pb-16">
+    <ScrollReveal>
+      <h1 class="font-serif text-3xl md:text-4xl text-sepia-700 font-bold mb-3 pt-4">
+        Galéria
+      </h1>
+      <p class="text-sepia-500 mb-8">
+        {albums.length} albumov • historické fotografie obce Poľov
+      </p>
+    </ScrollReveal>
+
+    <!-- Filter tabs -->
+    <ScrollReveal delay={100}>
+      <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter albumov">
+        {categories.map((cat) => (
+          <button
+            class="filter-btn px-4 py-2 text-sm font-medium rounded-full border border-sepia-200 text-sepia-600 hover:bg-sepia-100 hover:border-sepia-400 transition-all duration-200 data-[active=true]:bg-sepia-700 data-[active=true]:text-sepia-50 data-[active=true]:border-sepia-700"
+            data-filter={cat}
+            data-active={cat === 'Všetky' ? 'true' : 'false'}
+            aria-pressed={cat === 'Všetky' ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </ScrollReveal>
+
+    <!-- Gallery grid -->
+    <div
+      id="gallery-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+    >
+      {albums.map((album, i) => (
+        <ScrollReveal delay={i * 50}>
+          <GalleryCard album={album} />
+        </ScrollReveal>
+      ))}
+    </div>
+
+    <!-- No results message (hidden by default) -->
+    <p id="no-results" class="hidden text-center text-sepia-500 py-12 text-lg">
+      Žiadne albumy v tejto kategórii.
+    </p>
+  </div>
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+  const noResults = document.getElementById('no-results');
+
+  function applyFilter(filter: string) {
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const cat = card.dataset.category ?? '';
+      const show = filter === 'Všetky' || cat === filter;
+      card.closest('.reveal')?.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+
+    noResults?.classList.toggle('hidden', visible > 0);
+
+    filterBtns.forEach((btn) => {
+      const isActive = btn.dataset.filter === filter;
+      btn.dataset.active = String(isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter ?? 'Všetky');
+    });
+  });
+</script>

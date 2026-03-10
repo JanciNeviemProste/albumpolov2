@@ -1,0 +1,95 @@
+---
+---
+
+<section
+  class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-sepia-900 paper-bg"
+  aria-label="Úvodná sekcia"
+>
+  <!-- Background texture overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-sepia-900/60 via-sepia-800/40 to-sepia-900/80 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+    <!-- Erb -->
+    <div class="hero-erb mb-8">
+      <img
+        src="/images/erb.png"
+        alt="Erb obce Poľov"
+        width="120"
+        height="120"
+        class="mx-auto h-24 md:h-32 w-auto"
+      />
+    </div>
+
+    <!-- Title -->
+    <h1 class="hero-title font-serif text-4xl md:text-6xl lg:text-7xl text-sepia-50 font-bold mb-4 leading-tight">
+      Poľov v dávnych časoch
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="hero-subtitle font-accent italic text-gold text-lg md:text-xl mt-2 mb-10 opacity-0">
+      Historický fotoalbum obce • Genealogický projekt
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="hero-cta flex flex-col sm:flex-row gap-4 justify-center opacity-0">
+      <a
+        href="/galeria"
+        class="px-8 py-3 bg-gold text-sepia-900 font-semibold rounded hover:bg-sepia-300 transition-colors duration-200 text-sm tracking-wide"
+      >
+        Pozrieť galériu
+      </a>
+      <a
+        href="#o-projekte"
+        class="px-8 py-3 border border-sepia-400 text-sepia-200 font-medium rounded hover:border-gold hover:text-gold transition-colors duration-200 text-sm tracking-wide"
+      >
+        O projekte
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator opacity-0" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-sepia-400 animate-bounce">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .hero-erb {
+    animation: fadeInDown 0.8s ease-out 0.2s both;
+  }
+
+  .hero-title {
+    animation: fadeInDown 0.8s ease-out 0.4s both;
+  }
+
+  .hero-subtitle {
+    animation: fadeIn 0.8s ease-out 0.7s forwards;
+  }
+
+  .hero-cta {
+    animation: fadeIn 0.8s ease-out 1s forwards;
+  }
+
+  .scroll-indicator {
+    animation: fadeIn 0.8s ease-out 1.5s forwards, bounce 2s ease-in-out 2s infinite;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>

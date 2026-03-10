@@ -1,0 +1,86 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  breadcrumb?: Array<{ label: string; href: string }>;
+}
+
+const {
+  title,
+  description = 'Historický fotoalbum obce Poľov (Košice). Staré fotografie rodín, genealogický projekt Eriky Mudrej a Milana Múdreho.',
+  ogImage = '/images/erb.png',
+  breadcrumb,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === 'Poľov v dávnych časoch'
+  ? title
+  : `${title} | Poľov v dávnych časoch`;
+---
+
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="language" content="Slovak" />
+    <meta http-equiv="content-language" content="sk" />
+    <meta name="theme-color" content="#4a3508" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:locale" content="sk_SK" />
+    <meta property="og:site_name" content="Poľov v dávnych časoch" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/erb.png" />
+
+    <!-- Google Fonts preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body class="min-h-screen">
+    <Header />
+
+    <main id="main-content">
+      {breadcrumb && breadcrumb.length > 0 && (
+        <div class="max-w-6xl mx-auto px-4 pt-24 pb-0">
+          <nav aria-label="Navigačná cesta" class="breadcrumb">
+            <a href="/">Domov</a>
+            {breadcrumb.map(({ label, href }, i) => (
+              <>
+                <span aria-hidden="true">›</span>
+                {i === breadcrumb.length - 1 ? (
+                  <span aria-current="page" class="text-sepia-700 font-medium">{label}</span>
+                ) : (
+                  <a href={href}>{label}</a>
+                )}
+              </>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      <slot />
+    </main>
+
+    <Footer />
+    <BackToTop />
+  </body>
+</html>

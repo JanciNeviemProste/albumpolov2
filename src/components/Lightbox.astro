@@ -1,0 +1,150 @@
+---
+import type { GalleryPhoto } from '../types';
+
+interface Props {
+  photos: GalleryPhoto[];
+}
+
+const { photos } = Astro.props;
+---
+
+<!-- Lightbox overlay -->
+<div
+  id="lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Prehliadač fotografií"
+  class="fixed inset-0 z-50 bg-black/92 flex-col items-center justify-center p-4"
+>
+  <!-- Close button -->
+  <button
+    id="lb-close"
+    aria-label="Zatvoriť (Escape)"
+    class="absolute top-4 right-4 text-white/70 hover:text-white text-3xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+  >
+    ✕
+  </button>
+
+  <!-- Counter -->
+  <p id="lb-counter" class="absolute top-4 left-1/2 -translate-x-1/2 text-white/50 text-sm" aria-live="polite"></p>
+
+  <!-- Main image area -->
+  <div class="flex items-center gap-2 md:gap-4 w-full max-w-5xl mx-auto">
+    <!-- Prev -->
+    <button
+      id="lb-prev"
+      aria-label="Predchádzajúca fotografia"
+      class="shrink-0 text-white/70 hover:text-white text-4xl w-12 h-12 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+    >
+      ‹
+    </button>
+
+    <!-- Image container -->
+    <div class="flex-1 flex flex-col items-center gap-3 min-h-0">
+      <img
+        id="lb-img"
+        src=""
+        alt=""
+        class="max-h-[75vh] max-w-full object-contain rounded"
+      />
+      <p id="lb-caption" class="text-white/70 text-sm text-center max-w-xl px-4 min-h-5"></p>
+    </div>
+
+    <!-- Next -->
+    <button
+      id="lb-next"
+      aria-label="Nasledujúca fotografia"
+      class="shrink-0 text-white/70 hover:text-white text-4xl w-12 h-12 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+    >
+      ›
+    </button>
+  </div>
+</div>
+
+<!-- Hidden data -->
+<div id="lb-data" data-photos={JSON.stringify(photos)} style="display:none" aria-hidden="true"></div>
+
+<script>
+  const dataEl = document.getElementById('lb-data');
+  const lightbox = document.getElementById('lightbox');
+  const imgEl = document.getElementById('lb-img') as HTMLImageElement | null;
+  const captionEl = document.getElementById('lb-caption');
+  const counterEl = document.getElementById('lb-counter');
+  const closeBtn = document.getElementById('lb-close');
+  const prevBtn = document.getElementById('lb-prev');
+  const nextBtn = document.getElementById('lb-next');
+
+  type Photo = { url: string; caption: string | null };
+
+  const photos: Photo[] = dataEl ? JSON.parse(dataEl.dataset.photos ?? '[]') : [];
+  let currentIndex = 0;
+
+  function openLightbox(index: number) {
+    currentIndex = index;
+    showPhoto(index);
+    if (lightbox) {
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+  }
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function showPhoto(index: number) {
+    const photo = photos[index];
+    if (!photo || !imgEl) return;
+    imgEl.src = `https://albumpolov.sk${photo.url}`;
+    imgEl.alt = photo.caption ?? `Fotografia ${index + 1}`;
+    if (captionEl) captionEl.textContent = photo.caption ?? '';
+    if (counterEl) counterEl.textContent = `${index + 1} / ${photos.length}`;
+  }
+
+  function navigate(delta: number) {
+    currentIndex = (currentIndex + delta + photos.length) % photos.length;
+    showPhoto(currentIndex);
+  }
+
+  // Attach click handlers to gallery thumbnails
+  document.querySelectorAll<HTMLElement>('[data-lb-index]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.lbIndex ?? '0', 10);
+      openLightbox(idx);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', () => navigate(-1));
+  nextBtn?.addEventListener('click', () => navigate(1));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox?.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigate(-1);
+    if (e.key === 'ArrowRight') navigate(1);
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  lightbox?.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0]?.clientX ?? 0;
+  }, { passive: true });
+  lightbox?.addEventListener('touchend', (e) => {
+    const delta = touchStartX - (e.changedTouches[0]?.clientX ?? 0);
+    if (Math.abs(delta) > 50) navigate(delta > 0 ? 1 : -1);
+  }, { passive: true });
+
+  // Close on backdrop click
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  // Expose openLightbox globally for inline onclick usage
+  (window as Window & { openLightbox?: (i: number) => void }).openLightbox = openLightbox;
+</script>

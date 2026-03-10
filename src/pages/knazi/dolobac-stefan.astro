@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ScrollReveal from '../../components/ScrollReveal.astro';
+---
+
+<Layout
+  title="Dolobáč Štefan – trpiteľ za vieru"
+  description="Životopis kňaza Štefana Dolobáča, ktorý pôsobil v Poľove v rokoch 1964–1972. Prenasledovaný za vieru v komunistickom režime."
+  breadcrumb={[
+    { label: 'Kňazi', href: '/knazi' },
+    { label: 'Dolobáč Štefan', href: '/knazi/dolobac-stefan' },
+  ]}
+>
+  <div class="max-w-3xl mx-auto px-4 pt-8 pb-16">
+    <ScrollReveal>
+      <div class="pt-4 mb-8">
+        <span class="badge-year mb-4 inline-block">1964 – 1972</span>
+        <h1 class="font-serif text-3xl md:text-4xl text-sepia-700 font-bold mb-1">
+          Dolobáč Štefan
+        </h1>
+        <p class="font-accent italic text-sepia-500 text-lg">trpiteľ za vieru</p>
+      </div>
+    </ScrollReveal>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+      <!-- Photo -->
+      <ScrollReveal>
+        <div class="md:col-span-1">
+          <img
+            src="https://albumpolov.sk/gall/pages/dolobacstefan-35.jpg"
+            alt="Štefan Dolobáč – fotografia"
+            loading="lazy"
+            class="w-full rounded-lg sepia-img shadow-md"
+          />
+        </div>
+      </ScrollReveal>
+
+      <!-- Vital stats -->
+      <ScrollReveal delay={100}>
+        <div class="md:col-span-2 space-y-3">
+          <div class="bg-sepia-100 rounded-lg p-5 paper-bg">
+            <dl class="space-y-3 text-sm">
+              <div>
+                <dt class="text-xs font-semibold text-sepia-500 uppercase tracking-wider mb-0.5">Narodený</dt>
+                <dd class="text-sepia-800">6. augusta 1911, Udavské, okr. Humenné</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold text-sepia-500 uppercase tracking-wider mb-0.5">Zomrel</dt>
+                <dd class="text-sepia-800">5. januára 1984, Myslava, okr. Košice-okolie</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold text-sepia-500 uppercase tracking-wider mb-0.5">Pochovaný</dt>
+                <dd class="text-sepia-800">Udavské, okr. Humenné</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold text-sepia-500 uppercase tracking-wider mb-0.5">V Poľove</dt>
+                <dd class="text-sepia-800">1964 – 1972</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </ScrollReveal>
+    </div>
+
+    <!-- Biography -->
+    <ScrollReveal delay={100}>
+      <div class="prose prose-sepia max-w-none text-sepia-800 leading-relaxed space-y-5">
+        <p>Za kňaza ho vysvätili 29. júna 1938. Po vysviacke sa stal kaplánom v Nižnom Hrušove,
+        v r. 1939 v Parchovanoach, v r. 1940 v Sabinove, v r. 1942 v Sečovciach, v r. 1944
+        v Bardejove, administrátorom v Richvalde, v r. 1946 správcom farnosti v Sabinove.</p>
+
+        <p>Už r. 1947 ho postavili pred súd za protištátnu činnosť (údajne bol krajne reakčný,
+        štval veriacich a uplatňoval dekrét o exkomunikácii komunistov). Internovali ho v Močenku.
+        V r. 1953 ho opäť zadržali a po nespravodlivom rozsudku uväznili. Istý čas pôsobil
+        v Čechách. V r. 1959 ho opäť internovali.</p>
+
+        <p>V rokoch 1960–1964 pôsobil v Radome vo svidníckom okrese, od r. 1964 do 1972
+        v Košiciach-Poľove, od r. 1972 žil na dôchodku v Myslave.</p>
+
+        <p>Je pochovaný vo svojom rodisku, v Udavskom, okr. Humenné.</p>
+      </div>
+    </ScrollReveal>
+
+    <!-- Back link -->
+    <div class="mt-10 pt-8 border-t border-sepia-200">
+      <a href="/knazi" class="text-sm text-sepia-500 hover:text-sepia-700 transition-colors">
+        ← Späť na zoznam kňazov
+      </a>
+    </div>
+  </div>
+</Layout>

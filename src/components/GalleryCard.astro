@@ -1,0 +1,44 @@
+---
+import type { GalleryAlbum } from '../types';
+
+interface Props {
+  album: GalleryAlbum;
+}
+
+const { album } = Astro.props;
+const coverUrl = `https://albumpolov.sk${album.coverPhoto}`;
+---
+
+<article
+  class="group relative overflow-hidden rounded-lg bg-sepia-100 shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer"
+  data-category={album.category}
+>
+  <a href={`/galeria/${album.id}`} class="block" aria-label={`Album: ${album.title}`}>
+    <!-- Image -->
+    <div class="relative aspect-[4/3] overflow-hidden bg-sepia-200">
+      <img
+        src={coverUrl}
+        alt={`Náhľad albumu ${album.title}`}
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover sepia-img group-hover:scale-105 transition-transform duration-500"
+      />
+      <!-- Overlay on hover -->
+      <div class="absolute inset-0 bg-sepia-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+        <span class="text-sepia-50 text-sm font-medium tracking-wide px-4 py-2 border border-sepia-300 rounded">
+          Otvoriť album
+        </span>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="p-4">
+      <h3 class="font-serif text-sepia-700 text-base font-semibold leading-snug mb-1 group-hover:text-sepia-900 transition-colors">
+        {album.title}
+      </h3>
+      <p class="text-xs text-sepia-500">
+        {album.photos.length} {album.photos.length === 1 ? 'fotografia' : album.photos.length < 5 ? 'fotografie' : 'fotografií'}
+      </p>
+    </div>
+  </a>
+</article>
